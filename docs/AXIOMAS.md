@@ -109,6 +109,16 @@ implementación que sólo mire el hemisferio de déficit rompe A2. Prohíbe tamb
 tratar «no consumir» como seguro por defecto: con la ventana corriendo, no
 consumir un recurso perecedero es una decisión, no la ausencia de una.
 
+**Activación en superávit sin nada que arreglar.** La necesidad está en
+superávit sólo por su dinámica basal —no tiene ninguna perturbación propia
+abierta— y todas las variables observadas de primer orden están en verde,
+incluidas las de la otra necesidad. No hay nada que arreglar. La señal de
+saciedad es que las variables observadas de la necesidad antagónica pasen a
+verde o, si ya están en verde, queden lo más cerca posible de su punto de
+equilibrio, a costa del uso de las variables observadas de la necesidad en
+superávit. Esperar no sacia, y gastar sin acercar esas variables tampoco. Cómo
+se generaliza a más de dos necesidades queda abierto.
+
 **Lo que no tengo cerrado, y lo marco en vez de inventarlo.**
 
 1. **La condición de perecibilidad.** La pérdida existe sólo si el superávit no
