@@ -41,9 +41,10 @@ nunca por la tasa.
 
 ## A3 — Corrección
 
-La calidad de una acción es la reducción de **la perturbación que la generó**,
-medida sobre la variable observada **en la dimensión perturbada**, por su vuelta
-a la zona estable. Ese grado es `g`, y es el release de la envolvente.
+La calidad de una acción es cuánto cura **la perturbación que la generó**: cuánto
+hizo volver hacia su equilibrio a la variable que abrió el evento, **en la
+dimensión perturbada**. Ese grado es `g`. La saciedad —el release de la
+envolvente— se corresponde con `g`: proporcional, informativa, no trivial.
 
 La reducción del error homeostático de la necesidad **no** es `g`. Se observa en
 la fase `Observe` del bucle cognitivo, como señal de aprendizaje.
@@ -54,7 +55,9 @@ el agente no se lleva crédito, y `g` queda en cero. Prohíbe también medir `g`
 en el mismo pulso de la acción: el mundo necesita su tiempo de respuesta, que
 la variable declara. Y prohíbe que una acción cierre eventos que no atendió:
 el evento lo abrió el cruce de una variable concreta, y lo cierra que esa
-variable vuelva.
+variable vuelva. Y prohíbe el todo o nada: la vuelta completa no exige cura
+completa ni una parcial puede saturarla; sin gradación el agente no conoce la
+calidad de su acción.
 
 ---
 
@@ -109,15 +112,12 @@ implementación que sólo mire el hemisferio de déficit rompe A2. Prohíbe tamb
 tratar «no consumir» como seguro por defecto: con la ventana corriendo, no
 consumir un recurso perecedero es una decisión, no la ausencia de una.
 
-**Activación en superávit sin nada que arreglar.** La necesidad está en
-superávit sólo por su dinámica basal —no tiene ninguna perturbación propia
-abierta— y todas las variables observadas de primer orden están en verde,
-incluidas las de la otra necesidad. No hay nada que arreglar. La señal de
-saciedad es que las variables observadas de la necesidad antagónica pasen a
-verde o, si ya están en verde, queden lo más cerca posible de su punto de
-equilibrio, a costa del uso de las variables observadas de la necesidad en
-superávit. Esperar no sacia, y gastar sin acercar esas variables tampoco. Cómo
-se generaliza a más de dos necesidades queda abierto.
+**Activación con el primer orden en verde.** Si el superávit es sólo basal
+—sin perturbación abierta de ese lado— no hay nada que arreglar. Sacia que las
+variables de la necesidad antagónica pasen a verde o, si ya lo están, queden lo
+más cerca posible de su equilibrio, a costa de usar las de la necesidad en
+superávit. Esperar no sacia; gastar sin acercarlas, tampoco. Con más de dos
+necesidades queda abierto.
 
 **Lo que no tengo cerrado, y lo marco en vez de inventarlo.**
 
