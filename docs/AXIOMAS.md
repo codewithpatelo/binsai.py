@@ -1,342 +1,171 @@
 # Los axiomas de la EPA
 
-Esto es el canon. Cualquier cosa en binsai que lo contradiga es un bug en
-binsai, no una variante. Cada axioma dice qué prohíbe, porque un axioma que no
-prohíbe nada no restringe ninguna implementación.
+Esto es el canon. Lo que en Binsai lo contradiga es un bug de Binsai, no una
+variante.
 
-**Vocabulario.** Una **necesidad** es lo que el código llama `Drive`. Su
-**punto de equilibrio** es `set_point`. Su **desvío** es la distancia del valor
-de la necesidad a su punto de equilibrio. El **error homeostático** es ese
-desvío normalizado por el margen hasta el límite de viabilidad.
+El **enunciado** de cada axioma es su definición: general, válida para
+cualquier número de necesidades, sin detalles de implementación. **Por qué**
+dice para qué existe y **Prohíbe**, qué descarta. Cómo lo instrumenta Binsai
+está aparte, al final, y no es parte de ningún axioma.
+
+**Vocabulario.** El **primer orden** son las variables observadas: lo que los
+sensores miden del entorno y del propio agente, con sus zonas (verde, amarillo,
+ámbar, rojo). El **segundo orden** son las **necesidades**. Cada necesidad tiene
+un **punto de equilibrio** y un **límite de viabilidad**; su **desvío** es la
+distancia entre su valor y su punto de equilibrio. Una **perturbación** es lo
+que una variable observada le hace a una necesidad al salir de su zona estable.
+La **saciedad** es lo que devuelve a la necesidad hacia su equilibrio.
 
 ---
 
 ## A1 — Autonomía
 
-La política del agente depende de su estado interno. No es una función del
-estímulo: el mismo estímulo con otro estado de las necesidades produce otra
-conducta, y el mismo estado sin estímulo puede producir conducta.
+**Enunciado.** La conducta del agente depende de su estado interno: ante el
+mismo estímulo externo, un estado distinto de sus necesidades produce otra
+conducta.
 
-**Prohíbe.** Que una condición del mundo se compile en una acción —
-`if (zona == roja) ejecutar(accion)`. El catálogo describe acciones; elegir es
-del agente.
-
----
+**Prohíbe.** Compilar una condición del mundo en una acción
+(`si zona == roja: ejecutar(accion)`).
 
 ## A2 — Impulso
 
-La probabilidad de activación (o de inhibición) es **proporcional al desvío de
-la necesidad respecto de su punto de equilibrio**: el error homeostático, y nada
-más. Se modela como tasa de riesgo, `p_pulso = 1 − e^(−h·Δt)`, para que no
-dependa del tamaño del pulso.
+**Enunciado.** La probabilidad de que el agente se active crece con el desvío de
+sus necesidades: es casi nula en el equilibrio y casi segura cerca del límite de
+viabilidad. Entre varias necesidades prima la de desvío más apremiante; si están
+acopladas, prima lo que el acople determine.
 
-**Prohíbe.** Que la tasa mire la presión de las variables observadas, el nivel
-de un sensor, o cualquier señal que no sea el desvío de la necesidad. Una
-variable saturada —un techo ya cruzado, un piso ya tocado— no puede fijar la
-tasa de activación en su máximo mientras la necesidad está en su punto de
-equilibrio. El mundo entra a la necesidad por sus eventos de perturbación;
-nunca por la tasa.
+**Por qué.** El agente no es un sistema de alarmas. Una variable observada no lo
+activa por sí sola («el costo de la API pasó de 129: activarse»); lo activa lo
+que esa variable le hizo a una necesidad.
 
----
+**Prohíbe.** Que el valor de una variable observada entre directo al mecanismo
+de activación.
+
+Si un desvío produce activación o inhibición depende del tipo de necesidad.
 
 ## A3 — Corrección
 
-La calidad de una acción es cuánto cura **la perturbación que la generó**: cuánto
-hizo volver hacia su equilibrio a la variable que abrió el evento, **en la
-dimensión perturbada**. Ese grado es `g`. La saciedad —el release de la
-envolvente— se corresponde con `g`: proporcional, informativa, no trivial.
+**Enunciado.** La señal de saciedad de segundo orden se corresponde con la
+consecuencia observada en primer orden: es proporcionalmente informativa, y no
+trivial, respecto de cuánto la acción hizo volver hacia su equilibrio a la
+variable observada que generó la perturbación.
 
-La reducción del error homeostático de la necesidad **no** es `g`. Se observa en
-la fase `Observe` del bucle cognitivo, como señal de aprendizaje.
+**Por qué.** Esa correspondencia es lo único que le dice al agente la calidad de
+su acción. El segundo orden es otra capa de información: si no se corresponde
+con lo que pasó en el primero, es ruido y el agente queda ciego.
 
-**Prohíbe.** Que un evento se libere sin una acción de calidad medida. El mundo
-aflojando no libera: si la variable vuelve sola, la condición desapareció pero
-el agente no se lleva crédito, y `g` queda en cero. Prohíbe también medir `g`
-en el mismo pulso de la acción: el mundo necesita su tiempo de respuesta, que
-la variable declara. Y prohíbe que una acción cierre eventos que no atendió:
-el evento lo abrió el cruce de una variable concreta, y lo cierra que esa
-variable vuelva.
-
----
+**Prohíbe.** Saciedad sin una acción que la haya causado: si la variable vuelve
+sola, el agente no se lleva el crédito. Y que una acción reciba saciedad por
+una perturbación que no atendió.
 
 ## A4 — Negligencia basal
 
-La dinámica basal sola —deriva más resorte más fatiga, con `u = 0`— mata dentro
-del horizonte. No hay reposo permanente: con fatiga, el equilibrio *es* el
-límite de viabilidad. Calibrar es elegir la fecha de esa muerte.
+**Enunciado.** No actuar sobre una necesidad termina llevando a la muerte: el
+descuido de sus necesidades mata al agente dentro de su horizonte de vida, aun
+si no hubiera ninguna perturbación.
 
-**Prohíbe.** Que un agente que no hace nada sobreviva su ventana. Una necesidad
-cuya negligencia basal no mata no genera presión y vuelve decorativa toda la
-ecuación. Prohíbe también que cruzar un límite de viabilidad sea un tope: se
-cruza, y ahí se muere.
+**Por qué.** Para que exista presión para actuar. Si no hacer nada es seguro,
+nada obliga a regular.
 
----
+**Prohíbe.** Que un agente que no hace nada sobreviva su horizonte de vida, y
+que el límite de viabilidad sea un tope: se cruza, y ahí se muere.
+
+Se sigue que la dinámica propia de una necesidad, sin perturbaciones ni
+acciones, la lleva sola a su límite. En un experimento el horizonte de vida es
+lo que dura la corrida.
 
 ## A5 — Holgura agéntica
 
-Tiene que existir un régimen de operación donde el agente actúe, se equivoque
-una fracción de las veces, y aun así llegue al final de la ventana. La holgura
-es el ancho de ese régimen.
+**Enunciado.** Existe un régimen en el que el agente actúa, se equivoca una
+fracción de las veces y aun así llega al final de su horizonte de vida.
 
-**Prohíbe.** Que el tiempo de vida sea monótono decreciente en la acción. Si
-toda acción acorta la noche, el agente sólo puede elegir morir antes y la
-ecuación no gobierna nada. Exige por lo tanto un canal por el que una acción de
-calidad pague —no sólo cerrar eventos, cuyo total está acotado, sino descontar
-de la deriva, que no lo está.
+**Por qué.** Si toda acción acorta la vida, el agente sólo puede elegir morir
+antes y la regulación no gobierna nada.
 
----
+**Prohíbe.** Que el tiempo de vida sea decreciente en la acción, y que no haya
+margen de falla.
 
 ## A6 — Equilibrio perfecto
 
-En el punto de equilibrio el desvío es cero y, con él, la probabilidad de
-activación o inhibición. **El equilibrio perfecto es por lo tanto indeseado**:
-un agente exactamente en su punto de equilibrio no tiene impulso para nada.
+**Enunciado.** En su punto de equilibrio una necesidad no produce impulso. El
+equilibrio perfecto es por eso indeseado: un agente con todas sus necesidades
+exactamente en equilibrio no tiene por qué hacer nada.
 
-**Prohíbe.** Calibrar hacia el reposo. El objetivo no es llevar el desvío a cero
-sino mantenerlo dentro de la zona viable, con el desvío suficiente para que haya
-conducta.
-
----
+**Prohíbe.** Calibrar hacia el reposo. El objetivo es mantener las necesidades
+dentro de su zona viable, con el desvío suficiente para que haya conducta.
 
 ## A7 — Holgura basal
 
-Una necesidad en **superávit** tiene recursos por encima de su punto de
-equilibrio que la ventana no va a devolver. Dejarlos sin usar es una pérdida, y
-la pérdida tiene que generar impulso igual que la falta.
+**Enunciado.** Una necesidad en superávit tiene recursos por encima de su
+equilibrio. Dejarlos sin usar es una pérdida, y esa pérdida activa al agente
+igual que la falta.
 
-**Prohíbe (lo que sí está claro).** Que el impulso sea asimétrico: si la tasa
-sale de `|desvío|`, el superávit activa igual que el déficit, y una
-implementación que sólo mire el hemisferio de déficit rompe A2. Prohíbe también
-tratar «no consumir» como seguro por defecto: con la ventana corriendo, no
-consumir un recurso perecedero es una decisión, no la ausencia de una.
+**Prohíbe.** Que sólo el déficit active, y tratar «no usar» como la opción
+segura.
 
-**Activación con el primer orden en verde.** Si el superávit es sólo basal
-—sin perturbación abierta de ese lado— no hay nada que arreglar. Sacia que las
-variables de la necesidad antagónica pasen a verde o, si ya lo están, queden lo
-más cerca posible de su equilibrio, a costa de usar las de la necesidad en
-superávit. Esperar no sacia; gastar sin acercarlas, tampoco. Con más de dos
-necesidades queda abierto.
-
-**Lo que no tengo cerrado, y lo marco en vez de inventarlo.**
-
-1. **La condición de perecibilidad.** La pérdida existe sólo si el superávit no
-   sobrevive la ventana. El presupuesto de una noche no se acumula; horas de
-   máquina ociosas no se guardan. Pero un recurso que sí se acumula no genera
-   esta presión, y entonces A7 no es universal sino que depende de una propiedad
-   que el contrato tendría que declarar por variable: *¿esto se pierde al cerrar
-   la ventana?*
-
-2. **Qué es el superávit fuera del metabolismo.** En metabólico es obvio: RAM
-   libre, disco libre, presupuesto sin gastar. En servicio, un superávit es ir
-   adelantado del ritmo comprometido — y ahí no está claro que la presión sea a
-   «usar más», porque el contrato declara un techo (`maxPrsPerNight`). Puede que
-   en una necesidad de empuje el superávit pida consumir y en una de arrastre
-   pida frenar, que es lo que `docs/EPA.md` ya dice sobre inhibición. Si es así,
-   A7 no es un axioma nuevo sino A2 leído en el hemisferio de superávit, más una
-   regla sobre **qué** hacer ahí, que es del agente y no de la ecuación.
-
-3. **La formulación que más me cierra, y no la doy por buena.** Con necesidades
-   antagónicas, el superávit de una es el presupuesto para reducir el déficit de
-   la otra: el metabólico con recursos de sobra es la capacidad de trabajar que
-   el servicio necesita. Formulado así, A7 no agrega un impulso nuevo sino que
-   dice **hacia dónde** apunta el impulso que A2 ya genera, y conecta
-   directamente con A5: esa conversión *es* la holgura agéntica. Lo que falta
-   para cerrarlo es si vale sin antagonismo — con una sola necesidad, ¿hacia
-   dónde apunta el superávit?
-
-Hasta que esas tres estén resueltas, A7 queda como borrador y nada en binsai
-depende de él.
+**Activación con el primer orden en verde.** Si el superávit de una necesidad
+viene sólo de su propia dinámica —no hay ninguna perturbación abierta de ese
+lado— no hay nada que arreglar. La saciedad es que las variables de la necesidad
+antagónica pasen a verde o, si ya lo están, queden lo más cerca posible de su
+equilibrio, a costa de usar las variables de la necesidad en superávit. Esperar
+no sacia; gastar sin acercarlas, tampoco. Cómo se generaliza a más de dos
+necesidades está abierto.
 
 ---
 
-## Qué toca el valor de una necesidad
+## Primer y segundo orden
 
-Tres cosas, y ninguna más:
+**Qué toca el valor de una necesidad.** Tres cosas: su dinámica propia, las
+perturbaciones y la saciedad. Una variable observada no escribe el valor de una
+necesidad. Una necesidad que fuera función directa de un sensor sería el sensor
+con otro nombre.
 
-1. **Dinámica basal** — deriva basal y resorte magnético con su fatiga.
-2. **Perturbaciones** — envolventes ADS, derivadas de los eventos que emiten
-   las variables observadas al cruzar un umbral algedónico.
-3. **Correcciones** — acciones del agente que satisfacen A3, cuya consecuencia
-   observada devuelve la variable que emitió la perturbación a su zona estable.
-
-Las variables observadas **no escriben el valor de la necesidad** y **no entran
-en su tasa de activación**. Entran sólo por sus eventos. Una necesidad cuyo
-valor sea una función directa de un sensor —`punto_de_equilibrio + nivel`, por
-ejemplo— no es una necesidad: es el sensor con otro nombre, y no tiene dinámica
-que calibrar.
-
----
-
-## Qué reporta una variable observada
-
-Dos dimensiones: **nivel** y **ritmo**. En cada una emite un evento cuando cruza
-un umbral algedónico declarado en el contrato.
-
-Los umbrales son **niveles en las unidades de la variable**, no fracciones ni
-cocientes:
+**Qué declara una variable observada.** Sus zonas, en las unidades de la
+variable, y no como cocientes:
 
 ```yaml
-usd_gastado:
-  nivel_verde:    5
-  nivel_amarillo: 10
-  nivel_ambar:    25
-  nivel_rojo:     50
-  nivel_muerte:   null        # opcional: valor exacto que no se puede pasar
+usd_gastado: {verde: 5, amarillo: 10, ambar: 25, rojo: 50, muerte: null}
 ```
 
-La aritmética que produce esos niveles es del autor del contrato. Si el
-presupuesto depende de cuántos tickets se comprometieron, el contrato los
-calcula:
+La aritmética que produce esos números es del autor del contrato; la variable
+compara contra ellos. Perturba a su necesidad cuando su nivel cruza de zona.
 
-```yaml
-usd_gastado:
-  nivel_rojo:  "50 * n_tickets_comprometidos"
-  nivel_ambar: "25 * n_tickets_comprometidos"
-```
-
-**Prohíbe.** Que la necesidad o la variable observada hagan esa aritmética. La
-variable mira `nivel_rojo` y compara; de dónde salió ese número no es asunto
-suyo. Un `gasto/techo` calculado dentro de la variable mezcla dos
-responsabilidades y vuelve imposible declarar un contrato dinámico sin tocar el
-código.
-
-**Consecuencia de llegar al rojo.** Si una variable alcanza su `nivel_rojo`, la
-intensidad de la perturbación que emite tiene que llevar a la muerte — o el
-contrato declara `nivel_muerte` y ahí no hay ambigüedad. Un rojo del que se
-vuelve solo no era rojo.
+**Qué lee el segundo orden.** Lo que un cruce de zona por sí solo no dice: el
+ritmo (cuánto se consume en una ventana, que permite anticipar), la
+persistencia, la frecuencia, la conjunción (qué pasó alrededor de la
+perturbación, hacia atrás y hacia adelante) y la historia de lo que el agente
+ya intentó. Están definidas en `SEGUNDO-ORDEN.md`.
 
 ---
 
-## El ciclo cognitivo y la corrección
+## Cómo lo instrumenta Binsai
 
-Lo que sigue salió de reconstruir la noche del 13/10 escenario por escenario
-hasta que la EPA se sostuvo sin empujarla. No es una recomendación: es lo que
-quedó cuando se sacó todo lo que estaba puesto a mano.
+No son axiomas. Son las decisiones con que Binsai los cumple hoy; pueden cambiar
+sin que cambie el canon.
 
-### C1 — Qué cura una necesidad
+- **A2.** La activación se sortea con una probabilidad por unidad de tiempo que
+  crece con el desvío normalizado por la distancia al límite, de modo que no
+  dependa de cuánto dura un pulso. En el borde de ámbar a rojo es casi segura.
+  Sin acople, se sortea sobre la necesidad de mayor desvío.
+- **A3.** `g` es cuánto volvió la variable hacia su equilibrio por la acción,
+  medido después del tiempo de respuesta del sensor y en la dimensión que
+  perturbó. La saciedad es la parte de la perturbación que se libera, en función
+  de `g`.
+- **A4.** La dinámica propia de una necesidad es una deriva, un resorte que la
+  sostiene y la fatiga de ese resorte. Calibrar la negligencia es elegir cuándo
+  mata.
+- **A5.** Una acción de calidad, además de liberar perturbaciones, descansa el
+  resorte.
+- **El bucle cognitivo** sobre una necesidad se cierra cuando la necesidad vuelve
+  a verde, no cuando vuelve la variable, y no por cantidad de vueltas. Un
+  despertar sin perturbación abierta no se descarta: la necesidad puede estar
+  lejos de su equilibrio por su sola dinámica.
+- **La dinámica propia se pausa** mientras transcurre una perturbación y mientras
+  el agente actúa sobre esa necesidad. Esperar no es actuar.
+- **Histéresis.** Una variable que oscila en el borde de una zona no perturba en
+  cada muestra, y mientras tenga una perturbación abierta volver a salir de verde
+  no abre otra.
+- **Viabilidad conjuntiva.** La primera necesidad que cruza su límite mata al
+  agente.
 
-Una sola cosa: **correcciones**. Y una corrección es un **zone pass de la
-variable observada hacia el punto de equilibrio**, causado por una acción.
-
-Su magnitud es la misma escala que la del ataque equivalente —`ι(severidad del
-cruce) · distancia de viabilidad`— con el signo invertido, y entra con la forma
-del release.
-
-**Prohíbe.** Que la corrección sea un factor que escala el evento abierto. `g`
-no cura: `g` cierra. Lo que mueve el valor de la necesidad es un desplazamiento
-propio, simétrico al golpe. Prohíbe también que una corrección exista sin una
-acción que la haya causado: un cruce hacia el equilibrio que nadie provocó es el
-mundo curándose solo, y eso ya lo prohíbe A3.
-
-### C2 — Un zone pass es discreto
-
-La **consecuencia exitosa** de una acción —la que cumple A3— es un zone pass, y
-un zone pass cruza **una banda**: rojo→ámbar, ámbar→amarillo, amarillo→verde.
-Para llegar a verde desde rojo hacen falta tres acciones exitosas, cada una con
-su release.
-
-**Prohíbe.** Que una acción lleve la necesidad de donde esté hasta verde de un
-saque. Eso no es un zone pass, es teletransporte.
-
-**Todos se cobran.** Entre una acción y su observación la variable puede cruzar
-más de una banda. Cada cruce es una corrección, y un salto de dos bandas son dos
-cruces. Si sólo se cobra el último, el golpe entró entero y la corrección a
-medias: la necesidad queda desplazada con la variable en verde, donde ya no hay
-cruces que la curen.
-
-### C3 — Qué apaga el bucle cognitivo
-
-Correcciones que lleven la **necesidad** a su zona verde. Nada más.
-
-**Prohíbe.** Un breaker por iteraciones. Un cierre porque la variable observada
-volvió mientras la necesidad sigue en ámbar —restaurar la variable es la
-prioridad, no el criterio de cierre—. Y descartar un wake por no encontrar una
-perturbación abierta: el micro-objetivo es la necesidad, que puede estar lejos
-de su punto de equilibrio por pura deriva, y eso también hay que atenderlo.
-
-### C4 — La dinámica basal se pausa
-
-La basal es lo que le pasa a la necesidad cuando **no** hay perturbación ni
-acción. Mientras transcurre el ADSR de un evento, o mientras hay un bucle
-cognitivo abierto sobre esa necesidad, la basal no corre: ni deriva, ni resorte,
-ni carga alostática, y la velocidad queda congelada donde estaba, así que al
-reanudar sigue de ahí y no desde cero.
-
-**Prohíbe.** Colgar la pausa de que el evento siga *abierto*. El sustain no es
-el evento transcurriendo: es el desplazamiento que quedó, y puede quedar para
-siempre si nadie corrige. Una perturbación sin cerrar congelaría la necesidad
-hasta el final de la ventana, y la noche sobreviviría por estar en pausa.
-
-### C5 — La curva del portón
-
-`h = tasa_base · e^(ganancia · p)`, con la ganancia despejada de una condición
-sobre las bandas, no elegida: **en el borde ámbar→rojo despertar tiene que ser
-casi seguro**. Con `p = amberMax`, `P(despertar en un pulso) ≈ 0,99`.
-
-Para las bandas del contrato del 13/10 (`greenMax 0,33`, `yellowMax 0,55`,
-`amberMax 0,80`) y `tasa_base = 0,25/h`, eso da **ganancia 8,76** y la curva:
-
-| p | tasa | P(despertar en 1 min) |
-|---|---|---|
-| 0,00 | 0,2/h | 0,4 % |
-| 0,33 | 4,5/h | 7,2 % |
-| 0,55 | 30,9/h | 40,3 % |
-| 0,80 | 276,3/h | 99,0 % |
-| 1,00 | 1593,2/h | 100 % |
-
-Así A2 sigue siendo probabilístico —la urgencia ordena y prioriza, que es lo que
-un disparo determinista pierde— y a la vez es casi determinista donde importa.
-
-**Prohíbe.** Un tope de tasa que vuelva la condición inalcanzable. Y una rama de
-TTD que infle la tasa en todos lados: medida sobre una ventana real domina el
-100 % de los pulsos, el agente quiere despertar siempre, y lo que termina
-espaciando las activaciones es el refractario. La figura se ve bien por el
-motivo equivocado.
-
----
-
-## Notas (no son axiomas)
-
-Lo que sigue no es canon. Son notas de implementación escritas durante el desarrollo de binsai.
-Ningún axioma tiene subítems, y nada de esta sección se chequea como conformidad con los axiomas.
-
-### Nota: agregación por acoplamiento
-
-Sin acoplamiento, cada necesidad puede activar al agente por su cuenta: la
-señal del sistema es el máximo de los desvíos, y una necesidad no se diluye
-porque las demás estén tranquilas.
-
-Con acoplamiento, la agregación es ponderada por la matriz `W`: el desvío de
-una necesidad acoplada entra al impulso de la otra con el peso que `W` declara,
-y con el retardo que declare.
-
-**Prohíbe.** Promediar las necesidades. Un promedio con una necesidad muerta y
-otra en equilibrio da media presión y el agente descansa junto al cadáver. Si
-una fuente no está calibrada se excluye de la agregación y se reporta; no entra
-como cero.
-
-### Nota: histéresis
-
-Un cruce de banda tiene umbrales distintos de entrada y de salida (`α_in`,
-`α_out`). Entrar a una banda peor es inmediato —el dolor no se demora—; salir
-exige que la pertenencia caiga por debajo del umbral de salida.
-
-La histéresis es sobre la **banda**, no sobre el tiempo: no es un temporizador,
-es un deadband. Su ancho es una fracción de la banda, así que no tiene unidades
-propias y la misma calibración sirve a cualquier escala.
-
-**Prohíbe.** Que una necesidad o una variable que oscila alrededor de un corte
-emita un evento por muestra. Un sensor que vibra en un borde no está
-perturbando al agente: está haciendo ruido, y un agente que tiene que cerrar
-cada vibración no tiene presupuesto para regular.
-
-**Un evento por cruce.** Mientras una fuente tenga un evento abierto, que ninguna
-acción cerró, volver a salir de verde no abre otro: es la misma perturbación,
-que escala si la banda es peor. El deadband solo no alcanza cuando la variable
-vuelve a verde por su cuenta y sale de nuevo: por A3 ese regreso no libera el
-evento, y cada salida apilaba uno más sobre la necesidad.
-
-### Nota: viabilidad conjuntiva
-
-La primera necesidad que cruza su límite mata al agente. No hay una necesidad
-que siga viva después de que otra cruzó.
+Cómo se calibra todo esto está en `CALIBRACION.md`.
