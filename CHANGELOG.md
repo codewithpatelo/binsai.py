@@ -4,6 +4,12 @@
 
 ### Delta sobre v2 — spec completa en `docs/paov2.1.md`
 
+- **Calibrar la regulación con el agente.** `RegulationSearch` es la búsqueda con
+  que se calibró el segundo orden en rc-gamma: descarta gratis los supuestos
+  fatales, busca en una región de confianza desde el mejor punto que cumple, y
+  aprende de todo lo medido. `comparable_and_fit` es el criterio de aceptación
+  contra una línea de base de primer orden (`regulation_search.py`,
+  `docs/CALIBRACION.md`).
 - **la nota de histéresis — un evento por cruce.** Mientras una fuente tenga un evento abierto,
   volver a salir de verde no abre otro: es la misma perturbación y escala si la
   banda es peor. Antes cada salida abría uno nuevo y una variable que volvía

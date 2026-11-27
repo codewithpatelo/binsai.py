@@ -54,4 +54,17 @@ del de esa línea de base. Si queda por debajo, la gestión de tensiones está m
 Cómo se generaliza a más de dos necesidades, y cuántas evaluaciones hacen falta: en unas 60
 dimensiones los trabajos de referencia usan cientos, y acá se usaron decenas.
 
-Implementación de referencia: `scbo.py`, `fatal.py` y `axiomas.py` en rc-gamma.
+## En la librería
+
+```python
+from binsai import RegulationSearch, comparable_and_fit
+
+busqueda = RegulationSearch(espacio, priors, medidas, restricciones, fatal=supuestos_fatales)
+busqueda.tell("priors", priors, medido, violaciones)        # el punto que cumple, primero
+lote = busqueda.ask(9)                                       # ya sin supuestos fatales
+...                                                          # cada candidata se corre con el agente
+busqueda.close_batch()                                       # mueve la región
+```
+
+Quien llama decide cómo se evalúa una candidata y qué es un supuesto fatal en su dominio.
+`ask` necesita BoTorch (`pip install binsai[search]`).

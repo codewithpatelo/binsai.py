@@ -24,6 +24,7 @@ from .events import (
     GUARD_SIGNAL_UNCAL, GUARD_REJECTED,
     CONTRACT_VERIFIED, CONTRACT_REINJECTED,
 )
+from .regulation_search import RegulationSearch, SearchSpace, comparable_and_fit
 from .guards import Guard, GuardVerdict
 from .contract import ViabilityContract
 from .observed import ObservedVariable, VariableKind, RateEstimator, load_contract
@@ -47,6 +48,8 @@ __all__ = [
     "Perturbation", "PerturbationEnvelope", "ShapeRatios", "Calibration",
     "calibrate_drive", "calibrate_drive_perturbation", "band_impulses", "basal_time_to_death",
     "grip", "resting_point",
+    # Calibrating second-order regulation with the agent in the loop
+    "RegulationSearch", "SearchSpace", "comparable_and_fit",
     # Core
     "BinsaiAgent",
     "Position",

@@ -55,9 +55,7 @@ el agente no se lleva crédito, y `g` queda en cero. Prohíbe también medir `g`
 en el mismo pulso de la acción: el mundo necesita su tiempo de respuesta, que
 la variable declara. Y prohíbe que una acción cierre eventos que no atendió:
 el evento lo abrió el cruce de una variable concreta, y lo cierra que esa
-variable vuelva. Y prohíbe el todo o nada: la vuelta completa no exige cura
-completa ni una parcial puede saturarla; sin gradación el agente no conoce la
-calidad de su acción.
+variable vuelva.
 
 ---
 
