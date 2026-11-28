@@ -187,7 +187,7 @@ def activation_probability(hazard: float, dt: float = 1.0) -> float:
 def homeostatic_error(drive) -> float:
     """|x − x*| / margen, en [0,1] — la única señal que A2 admite para la tasa.
 
-    docs/AXIOMAS.md A2: la probabilidad de activación es proporcional al desvío
+    docs/AXIOMAS.md A2: la probabilidad de activación crece con el desvío
     del drive respecto de su set-point. No a la presión de sus variables
     observadas: una variable saturada —un techo ya cruzado— dejaría la tasa en
     su máximo con el drive en equilibrio, que es lo que A2 prohíbe.

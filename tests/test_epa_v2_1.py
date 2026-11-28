@@ -567,7 +567,7 @@ class TestTraces:
         assert af["reason"] == "null_effect"
 
 class TestCrucesHaciaElEquilibrio:
-    """C1 y C2 — cada cruce de banda hacia el equilibrio que causó una acción es una
+    """Cada cruce de banda hacia el equilibrio que causó una acción es una
     corrección. Se guardan todos hasta cobrarlos, de a una banda."""
 
     @staticmethod

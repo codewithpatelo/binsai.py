@@ -225,7 +225,7 @@ class ObservedVariable(EventEmitter):
         self.last_rate:           Optional[float] = None
         self.last_coverage:       float           = 0.0
 
-    # ── Contract levels (docs/AXIOMAS.md — "Qué reporta una variable") ─────
+    # ── Contract levels (docs/AXIOMAS.md — "Qué declara una variable observada") ─────
 
     _BANDAS = ("verde", "amarillo", "ambar", "rojo", "muerte")
 

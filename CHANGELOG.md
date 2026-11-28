@@ -4,6 +4,12 @@
 
 ### Delta sobre v2 — spec completa en `docs/paov2.1.md`
 
+- **Los axiomas, reescritos (27/11/2026).** Cada axioma abre con un enunciado
+  general, sin implementación; la instrumentación de Binsai va aparte. A2 dice
+  qué dispara al agente; A3 es correspondencia entre la consecuencia observada y
+  la saciedad; A5 se llama Margen de exploración; A7 suma la activación con el
+  primer orden en verde; A8 es la viabilidad conjuntiva. Salen C1 y C2
+  (`docs/AXIOMAS.md`).
 - **Calibrar la regulación con el agente.** `RegulationSearch` es la búsqueda con
   que se calibró el segundo orden en rc-gamma: descarta gratis los supuestos
   fatales, busca en una región de confianza desde el mejor punto que cumple, y

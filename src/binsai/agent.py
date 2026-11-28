@@ -553,7 +553,7 @@ class BinsaiAgent(EventEmitter):
         dt = getattr(primary, "dt", 1.0) or 1.0
         if t * dt < self._refractory_until:
             return "idle"
-        # A2 (docs/AXIOMAS.md): el impulso es proporcional al ERROR HOMEOSTATICO.
+        # A2 (docs/AXIOMAS.md): el impulso crece con el ERROR HOMEOSTATICO.
         # Sin acoplamiento cada drive puede activar al agente por su cuenta, asi
         # que la señal del sistema es el maximo de los desvios; con acoplamiento
         # seria la agregacion ponderada por W. `drives.pressure` no sirve aca:

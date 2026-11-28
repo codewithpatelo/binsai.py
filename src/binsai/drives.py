@@ -1097,7 +1097,7 @@ class Drive(EventEmitter):
             # corrección es un cruce causado por una acción de calidad. Sin
             # agente no hay corrección, y el mundo no se cura solo (A3).
             # Se guardan TODOS los cruces hasta que una acción los cobre, y de a una
-            # banda (C2): si la variable cruzó dos bandas antes de que se observe la
+            # banda: si la variable cruzó dos bandas antes de que se observe la
             # acción, son dos correcciones. Con un solo casillero por fuente el
             # segundo cruce pisaba al primero: el golpe había entrado entero y la
             # corrección entraba a medias, y la necesidad quedaba desplazada con la

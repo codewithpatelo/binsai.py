@@ -42,8 +42,8 @@ h = h_pressure·p + h_demand·𝟙{demanda} + h_backlog·(tareas pendientes)
   descansa, que es A6. **No** es `max(nivel, ritmo, autónoma)`: esa señal mezcla
   el estado del mundo con el del agente, y una variable saturada —un techo ya
   cruzado, que no vuelve— dejaría la tasa en su máximo toda la ventana con el
-  drive en equilibrio. Las variables observadas entran al drive por sus eventos
-  de perturbación, nunca por la tasa. Ver docs/AXIOMAS.md A2.
+  drive en equilibrio. Al agente no lo dispara el umbral de una variable observada: lo
+  dispara el desvío de sus necesidades. Ver docs/AXIOMAS.md A2.
 - Demanda pendiente suma `h_demand` (default 4/unidad → espera media ≈ 0.25
   unidades — respuesta casi inmediata).
 - Backlog de tareas planificadas suma `h_backlog` c/u.

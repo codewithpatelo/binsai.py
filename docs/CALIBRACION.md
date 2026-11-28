@@ -6,7 +6,7 @@ canon de procedimiento: dice qué se busca, qué descarta y en qué orden se gas
 ## El problema
 
 Qué valores de segundo orden hacen que las variables de primer orden pasen el mayor tiempo en
-verde, sin morir en ningún momento y cumpliendo los siete axiomas (`AXIOMAS.md`).
+verde, sin morir en ningún momento y cumpliendo los axiomas (`AXIOMAS.md`).
 
 - **Se busca** sobre la dinámica de cada necesidad: deriva basal, resorte, envolvente, el mapeo
   de `g` a saciedad, compuerta, bandas de segundo orden y contexto del pedido.
@@ -33,7 +33,7 @@ verde, sin morir en ningún momento y cumpliendo los siete axiomas (`AXIOMAS.md`
 
 ## Cuándo está calibrado
 
-**Comparable y apto**: cero muertes y los siete axiomas; el tiempo en verde de cada variable en
+**Comparable y apto**: cero muertes y los axiomas; el tiempo en verde de cada variable en
 el rango de la línea de base de primer orden; y el tiempo con todas en verde a la vez por encima
 del de esa línea de base. Si queda por debajo, la gestión de tensiones está mal calibrada.
 
