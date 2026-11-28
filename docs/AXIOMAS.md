@@ -122,9 +122,8 @@ todo lo demás y morir de hambre. Por eso el agente no puede descuidar una
 necesidad para lucirse en las otras; regular es sostenerlas a todas a la vez, y
 de ahí salen las tensiones que tiene que resolver.
 
-**Prohíbe.** Compensar una necesidad con otra: promediarlas, sumarlas en un
-puntaje o mejorar una a costa de que otra cruce su límite. Y que el límite de
-viabilidad sea un tope: se cruza, y ahí se muere.
+**Prohíbe.** Sacrificar una necesidad, dejándola colapsar, por el bienestar de
+todas las demás.
 
 ---
 
