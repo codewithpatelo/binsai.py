@@ -37,7 +37,7 @@ la de desvío más apremiante; si están acopladas, lo que el acople determine.
 **Por qué.** Lo que decide cuándo corre el agente es el estado de sus
 necesidades y no algo fijado desde afuera: un horario (un cronjob, un latido),
 una regla fija o el umbral de una variable observada («el costo de la API pasó
-de 12: hacer X»). El agente tiene alarmas, pero son de segundo orden.
+de 12: hacer X»). El agente tiene alarmas, pero son de segundo orden en adelante.
 
 **Prohíbe.** Que al agente lo dispare un horario, una regla fija o el umbral de
 una variable observada.
@@ -117,10 +117,14 @@ necesidades está abierto.
 **Enunciado.** La primera necesidad que cruza su límite de viabilidad mata al
 agente.
 
-**Por qué.** Lo que le sobra a una necesidad no rescata a otra que colapsó.
+**Por qué.** Ninguna necesidad se compensa con otra: se puede estar en verde en
+todo lo demás y morir de hambre. Por eso el agente no puede descuidar una
+necesidad para lucirse en las otras; regular es sostenerlas a todas a la vez, y
+de ahí salen las tensiones que tiene que resolver.
 
-**Prohíbe.** Promediar las necesidades, y que el límite de viabilidad sea un
-tope: se cruza, y ahí se muere.
+**Prohíbe.** Compensar una necesidad con otra: promediarlas, sumarlas en un
+puntaje o mejorar una a costa de que otra cruce su límite. Y que el límite de
+viabilidad sea un tope: se cruza, y ahí se muere.
 
 ---
 
