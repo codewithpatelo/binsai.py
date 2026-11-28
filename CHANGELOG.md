@@ -4,6 +4,10 @@
 
 ### Delta sobre v2 — spec completa en `docs/paov2.1.md`
 
+- **Escalar descarta lo liberado.** Una perturbación que escala a una banda peor
+  conservaba su fracción liberada: liberada al 90 % en amarillo, seguía al 90 %
+  con la variable en rojo y la necesidad no registraba el déficit. Ahora `g`
+  vuelve a cero al escalar (`Drive._on_perturbation`).
 - **La rampa de release sigue desde lo ya liberado.** Una perturbación liberada en
   parte y después cerrada arrancaba su rampa de cero: en el pulso del cierre volvía
   a golpear con todo lo que ya se había liberado, y una cura completa podía matar

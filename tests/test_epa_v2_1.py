@@ -158,6 +158,23 @@ class TestPerturbationIsAnImpulse:
         assert drive.open_perturbations == 1, "la misma condición no abre otro evento"
         assert drive._open[-1].severity > sev1
 
+    def test_escalating_discards_what_was_released(self):
+        """g mide cuánto volvió la variable desde su peor momento: una banda peor es otro peor momento."""
+        var = ObservedVariable(
+            name="ram_free_gb", kind="floor", limit=(0.0, 10.0),
+            set_point=10.0, pressure_fn="linear", window=None,
+        )
+        drive = make_drive(value=0.50)
+        drive.observed = [var]
+        var.observe(0.0, 10.0)
+        drive.update(tick=0)
+        var.observe(1.0, 6.0)
+        drive.update(tick=1)
+        drive._open[-1].g = 0.9
+        var.observe(2.0, 1.0)
+        drive.update(tick=2)
+        assert drive._open[-1].g == 0.0
+
 
 class TestPressureNormalizationAndAggregation:
     """§12.3, §12.4, §12.5."""

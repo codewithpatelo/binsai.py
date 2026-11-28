@@ -1149,6 +1149,11 @@ class Drive(EventEmitter):
                 self._bandas_pendientes.setdefault(fuente, set()).update(
                     range(abierto.severity + 1, severity + 1))
                 abierto.severity, abierto.magnitude = severity, magnitude
+                # Lo liberado se midió contra el golpe anterior: g es cuánto volvió la
+                # variable desde su peor momento, y este es uno nuevo. Si se conservara,
+                # una perturbación liberada al 90 % en amarillo seguiría liberada al 90 %
+                # con la variable en rojo y la necesidad no registraría el déficit.
+                abierto.g = 0.0
                 abierto.de, abierto.a = str(payload.get("from", "")), str(payload.get("to", ""))
                 self.record_event(tick, "shock" if severity >= 3 else "pert")
             return
