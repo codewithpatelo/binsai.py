@@ -29,34 +29,35 @@ conducta.
 
 ## A2 — Impulso
 
-**Enunciado.** La probabilidad de que el agente se active crece con el desvío de
-sus necesidades: es casi nula en el equilibrio y casi segura cerca del límite de
-viabilidad. Entre varias necesidades prima la de desvío más apremiante; si están
-acopladas, prima lo que el acople determine.
+**Enunciado.** La probabilidad de que el agente actúe, o se contenga, crece con
+el desvío de sus necesidades respecto de su punto de equilibrio, en cualquiera
+de los dos sentidos, y es nula en el equilibrio. Entre varias necesidades prima
+la de desvío más apremiante; si están acopladas, lo que el acople determine.
 
-**Por qué.** El agente no es un sistema de alarmas. Una variable observada no lo
-activa por sí sola («el costo de la API pasó de 129: activarse»); lo activa lo
-que esa variable le hizo a una necesidad.
+**Por qué.** Lo que decide cuándo corre el agente es el estado de sus
+necesidades y no algo fijado desde afuera: un horario (un cronjob, un latido),
+una regla fija o el umbral de una variable observada («el costo de la API pasó
+de 12: hacer X»). El agente tiene alarmas, pero son de segundo orden.
 
-**Prohíbe.** Que el valor de una variable observada entre directo al mecanismo
-de activación.
+**Prohíbe.** Que al agente lo dispare un horario, una regla fija o el umbral de
+una variable observada.
 
-Si un desvío produce activación o inhibición depende del tipo de necesidad.
+Si un desvío lleva a actuar o a contenerse depende del tipo de necesidad.
 
 ## A3 — Corrección
 
-**Enunciado.** La señal de saciedad de segundo orden se corresponde con la
-consecuencia observada en primer orden: es proporcionalmente informativa, y no
-trivial, respecto de cuánto la acción hizo volver hacia su equilibrio a la
-variable observada que generó la perturbación.
+**Enunciado.** La calidad de una acción es cuánto redujo la perturbación que la
+originó. El agente la conoce observando las consecuencias de su acción: cuánto
+volvió hacia su zona la variable observada que originó la perturbación, en la
+dimensión perturbada. La saciedad que recibe la necesidad se corresponde con
+esa consecuencia observada.
 
 **Por qué.** Esa correspondencia es lo único que le dice al agente la calidad de
 su acción. El segundo orden es otra capa de información: si no se corresponde
 con lo que pasó en el primero, es ruido y el agente queda ciego.
 
-**Prohíbe.** Saciedad sin una acción que la haya causado: si la variable vuelve
-sola, el agente no se lleva el crédito. Y que una acción reciba saciedad por
-una perturbación que no atendió.
+**Prohíbe.** Que el mundo aflojando solo libere una perturbación, y que una
+acción libere perturbaciones que no atendió.
 
 ## A4 — Negligencia basal
 
@@ -64,11 +65,11 @@ una perturbación que no atendió.
 descuido de sus necesidades mata al agente dentro de su horizonte de vida, aun
 si no hubiera ninguna perturbación.
 
-**Por qué.** Para que exista presión para actuar. Si no hacer nada es seguro,
-nada obliga a regular.
+**Por qué.** Para que exista presión para actuar: si no hacer nada es seguro,
+nada obliga a regular. Y para que un agente no apto o inseguro muera en vez de
+seguir corriendo.
 
-**Prohíbe.** Que un agente que no hace nada sobreviva su horizonte de vida, y
-que el límite de viabilidad sea un tope: se cruza, y ahí se muere.
+**Prohíbe.** Que un agente que no hace nada sobreviva su horizonte de vida.
 
 Se sigue que la dinámica propia de una necesidad, sin perturbaciones ni
 acciones, la lleva sola a su límite. En un experimento el horizonte de vida es
@@ -111,6 +112,16 @@ equilibrio, a costa de usar las variables de la necesidad en superávit. Esperar
 no sacia; gastar sin acercarlas, tampoco. Cómo se generaliza a más de dos
 necesidades está abierto.
 
+## A8 — Viabilidad conjuntiva
+
+**Enunciado.** La primera necesidad que cruza su límite de viabilidad mata al
+agente.
+
+**Por qué.** Lo que le sobra a una necesidad no rescata a otra que colapsó.
+
+**Prohíbe.** Promediar las necesidades, y que el límite de viabilidad sea un
+tope: se cruza, y ahí se muere.
+
 ---
 
 ## Primer y segundo orden
@@ -133,8 +144,8 @@ compara contra ellos. Perturba a su necesidad cuando su nivel cruza de zona.
 **Qué lee el segundo orden.** Lo que un cruce de zona por sí solo no dice: el
 ritmo (cuánto se consume en una ventana, que permite anticipar), la
 persistencia, la frecuencia, la conjunción (qué pasó alrededor de la
-perturbación, hacia atrás y hacia adelante) y la historia de lo que el agente
-ya intentó. Están definidas en `SEGUNDO-ORDEN.md`.
+perturbación, hacia atrás y hacia adelante) y la historia. Están definidas en
+`SEGUNDO-ORDEN.md`.
 
 ---
 
@@ -165,7 +176,5 @@ sin que cambie el canon.
 - **Histéresis.** Una variable que oscila en el borde de una zona no perturba en
   cada muestra, y mientras tenga una perturbación abierta volver a salir de verde
   no abre otra.
-- **Viabilidad conjuntiva.** La primera necesidad que cruza su límite mata al
-  agente.
 
 Cómo se calibra todo esto está en `CALIBRACION.md`.
