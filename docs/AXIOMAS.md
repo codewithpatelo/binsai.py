@@ -75,7 +75,7 @@ Se sigue que la dinámica propia de una necesidad, sin perturbaciones ni
 acciones, la lleva sola a su límite. En un experimento el horizonte de vida es
 lo que dura la corrida.
 
-## A5 — Holgura agéntica
+## A5 — Margen de exploración
 
 **Enunciado.** Existe un régimen en el que el agente actúa, se equivoca una
 fracción de las veces y aun así llega al final de su horizonte de vida.
