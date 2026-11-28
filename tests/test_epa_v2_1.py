@@ -606,3 +606,17 @@ class TestCrucesHaciaElEquilibrio:
         cruces = d.tomar_cruces("precision")
         assert [(c[1], c[3], c[4]) for c in cruces] == [(2, "deficit_ambar", "deficit_amarillo"),
                                                          (1, "deficit_amarillo", "verde")]
+
+
+def test_release_ramp_continues_from_what_was_already_released():
+    """A perturbation released in part and then closed must not hit again at the pulse it closes: the release
+    ramp continues from the fraction already released, it does not restart from zero."""
+    from binsai.drives import Perturbation, PerturbationEnvelope
+    p = Perturbation(severity=3, direction=-1.0, born_at=0, magnitude=0.6, horizon=8.0, dt=1 / 60,
+                     envelope=PerturbationEnvelope(rise=0.01, decay=0.02, release=0.02, sustain_fraction=1.0))
+    p.g = 0.83
+    before = p.level(100)
+    p.g_at_close, p.g, p.closed_at = 0.83, 1.0, 100
+    assert p.level(100) == pytest.approx(before)          # no jump at the closing pulse
+    assert abs(p.level(105)) < abs(before)                # and it ramps down from there
+    assert p.level(110) == pytest.approx(0.0, abs=1e-9)

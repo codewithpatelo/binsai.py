@@ -4,6 +4,10 @@
 
 ### Delta sobre v2 — spec completa en `docs/paov2.1.md`
 
+- **La rampa de release sigue desde lo ya liberado.** Una perturbación liberada en
+  parte y después cerrada arrancaba su rampa de cero: en el pulso del cierre volvía
+  a golpear con todo lo que ya se había liberado, y una cura completa podía matar
+  (`Perturbation.level`, `Perturbation.g_at_close`, `Drive.correct`).
 - **Los axiomas, reescritos (27/11/2026).** Cada axioma abre con un enunciado
   general, sin implementación; la instrumentación de Binsai va aparte. A2 dice
   qué dispara al agente; A3 es correspondencia entre la consecuencia observada y

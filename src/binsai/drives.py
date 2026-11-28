@@ -128,6 +128,7 @@ class Perturbation:
     de:        str = ""             # zona de la que salió: el cruce ES el evento
     a:         str = ""             # zona a la que entró
     closed_at: Optional[int] = None
+    g_at_close: float = 0.0         # lo ya liberado cuando se cerró: de ahí sigue la rampa de release
 
     dt: float = 1.0                 # cuánto tiempo del mundo vale un pulso
 
@@ -172,7 +173,10 @@ class Perturbation:
         if self.closed_at is None:
             return self.direction * v * (1.0 - self.g)
         frac = min(1.0, max(0.0, ((tick - self.closed_at) * self.dt) / max(e.release * H, 1e-9)))
-        return self.direction * v * (1.0 - self.g * frac)
+        # La rampa va de lo que ya estaba liberado al cerrar hasta g. Arrancarla de cero devolvía, en el
+        # pulso del cierre, todo lo que las acciones anteriores ya habían liberado: la cura volvía a golpear.
+        before = min(self.g, max(0.0, self.g_at_close))
+        return self.direction * v * (1.0 - (before + (self.g - before) * frac))
 
     @property
     def open(self) -> bool:
@@ -1315,8 +1319,10 @@ class Drive(EventEmitter):
             # cierra que ESA variable vuelva. Aplicar g a todo lo abierto hace
             # que una sola acción se lleve el crédito de lo que no atendió.
             if p.open and (not source or p.source == source):
+                before = p.g
                 p.g = min(1.0, p.g + g * (1.0 - p.g))
                 if p.g >= 0.98:
+                    p.g_at_close = before
                     p.closed_at = int(tick)
                     closed += 1
         if closed:
